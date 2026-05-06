@@ -1,0 +1,50 @@
+<page-header
+  [title]="'Editor Form'"
+  [icon]="'edit_note'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'Forms', url: '/forms/elements' },
+    { label: 'Editor', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel span="full" title="Material Editor Form" description="A lightweight editor-style form built with Material toolbar controls and textarea." [htmlCode]="editorHtml" [tsCode]="editorTs">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Document title</mat-label>
+      <input matInput [(ngModel)]="title" />
+    </mat-form-field>
+
+    <div class="d-flex align-items-center justify-content-between gap-16 flex-wrap m-b-16">
+      <mat-button-toggle-group [(ngModel)]="mode" aria-label="Editor mode">
+        <mat-button-toggle value="body"><mat-icon>notes</mat-icon></mat-button-toggle>
+        <mat-button-toggle value="preview"><mat-icon>visibility</mat-icon></mat-button-toggle>
+      </mat-button-toggle-group>
+      <div class="d-flex align-items-center gap-8">
+        <button mat-icon-button aria-label="Bold"><mat-icon>format_bold</mat-icon></button>
+        <button mat-icon-button aria-label="Italic"><mat-icon>format_italic</mat-icon></button>
+        <button mat-icon-button aria-label="Bulleted list"><mat-icon>format_list_bulleted</mat-icon></button>
+      </div>
+    </div>
+
+    @if (mode === 'body') {
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Content</mat-label>
+        <textarea matInput rows="8" [(ngModel)]="content"></textarea>
+      </mat-form-field>
+    } @else {
+      <mat-card class="b-1 shadow-none">
+        <mat-card-content>
+          <h3 class="f-s-20 f-w-700 m-b-12">{{ title }}</h3>
+          <p class="text-muted m-0">{{ content }}</p>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <div class="d-flex justify-content-end gap-12">
+      <button mat-stroked-button type="button">Save Draft</button>
+      <button mat-flat-button color="primary" type="button">Publish</button>
+    </div>
+  </app-example-panel>
+</div>

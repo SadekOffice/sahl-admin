@@ -1,0 +1,266 @@
+<page-header
+  [title]="'Shared Modals'"
+  [icon]="'open_in_new'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Shared Modals', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="half"
+    title="Basic Shared Modal"
+    description="Open the shared modal with simple projected content."
+    [htmlCode]="basicModalHtml"
+    [tsCode]="basicModalTs"
+  >
+    <div class="d-flex align-items-center justify-content-between gap-16 flex-wrap">
+      <div>
+        <h3 class="f-s-18 f-w-600 m-b-4">Reusable shell</h3>
+        <p class="text-muted m-0">Title, subtitle, icon, content, and actions come from one shared modal.</p>
+      </div>
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="openTemplateModal(infoTemplate, {
+          title: 'Shared modal',
+          subTitle: 'A reusable dialog shell for focused content.',
+          headerIcon: 'layout-dashboard',
+          submitLabel: 'Got it'
+        })"
+      >
+        Open Modal
+      </button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="User Form Modal"
+    description="Use the shared modal for compact create and edit forms."
+    [htmlCode]="formModalHtml"
+    [tsCode]="formModalTs"
+  >
+    <div class="d-flex align-items-center justify-content-between gap-16 flex-wrap">
+      <div>
+        <h3 class="f-s-18 f-w-600 m-b-4">{{ userForm.name }}</h3>
+        <p class="text-muted m-0">{{ userForm.role }} - {{ userForm.department }}</p>
+      </div>
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="openTemplateModal(userFormTemplate, {
+          title: 'Edit user profile',
+          subTitle: 'Update identity, role, and department details.',
+          headerIcon: 'user-edit',
+          submitLabel: 'Update User',
+          width: '680px'
+        })"
+      >
+        Edit User
+      </button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Settings Modal"
+    description="Group switches and select controls in a focused settings dialog."
+    [htmlCode]="settingsModalHtml"
+    [tsCode]="settingsModalTs"
+  >
+    <div class="d-flex align-items-center justify-content-between gap-16 flex-wrap">
+      <div>
+        <h3 class="f-s-18 f-w-600 m-b-4">Notification settings</h3>
+        <p class="text-muted m-0">Visibility: {{ settingsForm.visibility }}</p>
+      </div>
+      <button
+        mat-stroked-button
+        color="primary"
+        (click)="openTemplateModal(settingsTemplate, {
+          title: 'Preference settings',
+          subTitle: 'Control notification and security preferences.',
+          headerIcon: 'settings',
+          submitLabel: 'Save Settings',
+          width: '560px'
+        })"
+      >
+        Open Settings
+      </button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Confirmation Modal"
+    description="Use a clear warning modal for important destructive actions."
+    [htmlCode]="confirmModalHtml"
+    [tsCode]="confirmModalTs"
+  >
+    <div class="d-flex align-items-center justify-content-between gap-16 flex-wrap">
+      <div>
+        <h3 class="f-s-18 f-w-600 m-b-4">Deactivate user access</h3>
+        <p class="text-muted m-0">The profile remains available for audit history.</p>
+      </div>
+      <button
+        mat-flat-button
+        color="warn"
+        (click)="openTemplateModal(confirmTemplate, {
+          title: 'Deactivate user?',
+          subTitle: 'This removes sign-in access immediately.',
+          headerIcon: 'alert-triangle',
+          submitLabel: 'Deactivate',
+          cancelLabel: 'Keep Active',
+          width: '500px'
+        })"
+      >
+        Deactivate
+      </button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Wide Form Modal"
+    description="Use a wider modal for short multi-column workflows that still belong in context."
+    [htmlCode]="wideModalHtml"
+    [tsCode]="wideModalTs"
+  >
+    <div class="d-flex align-items-center justify-content-between gap-16 flex-wrap">
+      <div>
+        <h3 class="f-s-18 f-w-600 m-b-4">Access request workflow</h3>
+        <p class="text-muted m-0">{{ requestForm.requester }} requested {{ requestForm.accessType }}.</p>
+      </div>
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="openTemplateModal(requestTemplate, {
+          title: 'Create access request',
+          subTitle: 'Capture requester, access type, priority, and reason.',
+          headerIcon: 'shield-plus',
+          submitLabel: 'Create Request',
+          width: '760px'
+        })"
+      >
+        Open Wide Form
+      </button>
+    </div>
+  </app-example-panel>
+
+  <p class="f-w-600 p-16 bg-light-primary rounded m-0">{{ lastAction }}</p>
+</div>
+
+<ng-template #infoTemplate>
+  <div class="p-y-8">
+    <p class="text-muted m-t-0">
+      This page uses the shared modal component from <span class="f-w-600">src/app/shared/components/modals</span>.
+    </p>
+    <div class="d-flex gap-12 flex-wrap">
+      <span class="bg-light-primary text-primary rounded p-x-12 p-y-4 f-w-600">Template content</span>
+      <span class="bg-light-success text-success rounded p-x-12 p-y-4 f-w-600">Shared actions</span>
+      <span class="bg-light-warning text-warning rounded p-x-12 p-y-4 f-w-600">Configurable labels</span>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #userFormTemplate>
+  <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Full Name</mat-label>
+        <input matInput [(ngModel)]="userForm.name" placeholder="Alex Johnson" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Email Address</mat-label>
+        <input matInput [(ngModel)]="userForm.email" type="email" placeholder="alex@company.io" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Assign Role</mat-label>
+        <mat-select [(ngModel)]="userForm.role">
+          <mat-option value="Viewer">Viewer</mat-option>
+          <mat-option value="Editor">Editor</mat-option>
+          <mat-option value="Manager">Manager</mat-option>
+          <mat-option value="Admin">Admin</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Department</mat-label>
+        <input matInput [(ngModel)]="userForm.department" placeholder="Engineering" />
+      </mat-form-field>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #settingsTemplate>
+  <div class="d-flex flex-col gap-16">
+    <mat-slide-toggle color="primary" [(ngModel)]="settingsForm.emailAlerts">
+      Email alerts
+    </mat-slide-toggle>
+    <mat-slide-toggle color="primary" [(ngModel)]="settingsForm.twoFactor">
+      Require two-factor authentication
+    </mat-slide-toggle>
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Visibility</mat-label>
+      <mat-select [(ngModel)]="settingsForm.visibility">
+        <mat-option value="Private">Private</mat-option>
+        <mat-option value="Team">Team</mat-option>
+        <mat-option value="Organization">Organization</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</ng-template>
+
+<ng-template #confirmTemplate>
+  <div class="p-16 bg-light-error rounded">
+    <h3 class="f-s-16 f-w-700 m-b-8 text-error">This action affects sign-in access</h3>
+    <p class="m-0 text-muted">
+      The user will be signed out and blocked from future login attempts. Audit history and ownership records remain unchanged.
+    </p>
+  </div>
+</ng-template>
+
+<ng-template #requestTemplate>
+  <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Requester</mat-label>
+        <input matInput [(ngModel)]="requestForm.requester" />
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Access Type</mat-label>
+        <mat-select [(ngModel)]="requestForm.accessType">
+          <mat-option value="Finance reports">Finance reports</mat-option>
+          <mat-option value="Role management">Role management</mat-option>
+          <mat-option value="Audit dashboard">Audit dashboard</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Priority</mat-label>
+        <mat-select [(ngModel)]="requestForm.priority">
+          <mat-option value="Low">Low</mat-option>
+          <mat-option value="Medium">Medium</mat-option>
+          <mat-option value="High">High</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Reason</mat-label>
+        <input matInput [(ngModel)]="requestForm.reason" />
+      </mat-form-field>
+    </div>
+  </div>
+</ng-template>

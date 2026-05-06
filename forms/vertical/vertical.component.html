@@ -1,0 +1,54 @@
+<page-header
+  [title]="'Vertical Forms'"
+  [icon]="'view_agenda'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'Forms', url: '/forms/elements' },
+    { label: 'Vertical Form', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel span="half" title="Simple Vertical Form" description="Best for short forms where each field deserves full width." [htmlCode]="verticalHtml" [tsCode]="verticalTs">
+    <form>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Full Name</mat-label>
+        <input matInput [(ngModel)]="form.name" name="simpleName" />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" [(ngModel)]="form.email" name="simpleEmail" />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Role</mat-label>
+        <mat-select [(ngModel)]="form.role" name="simpleRole">
+          <mat-option value="Viewer">Viewer</mat-option>
+          <mat-option value="Editor">Editor</mat-option>
+          <mat-option value="Admin">Admin</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div class="d-flex justify-content-end gap-12">
+        <button mat-stroked-button type="button">Reset</button>
+        <button mat-flat-button color="primary" type="button">Save</button>
+      </div>
+    </form>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Vertical Account Form" description="A richer stacked form with date, status, and notes." [htmlCode]="accountHtml" [tsCode]="accountTs">
+    <form>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Activation date</mat-label>
+        <input matInput [matDatepicker]="activationPicker" [(ngModel)]="form.date" name="activationDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="activationPicker"></mat-datepicker-toggle>
+        <mat-datepicker #activationPicker></mat-datepicker>
+      </mat-form-field>
+      <mat-slide-toggle color="primary" [(ngModel)]="form.active" name="verticalActive">Account active</mat-slide-toggle>
+      <mat-form-field appearance="outline" class="w-100 m-t-24">
+        <mat-label>Notes</mat-label>
+        <textarea matInput rows="4" [(ngModel)]="form.notes" name="verticalNotes"></textarea>
+      </mat-form-field>
+      <button mat-flat-button color="primary" type="button" class="w-100">Update Account</button>
+    </form>
+  </app-example-panel>
+</div>

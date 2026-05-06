@@ -1,0 +1,110 @@
+<page-header
+  [title]="'Tooltips'"
+  [icon]="'help'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Tooltips', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="half"
+    title="Basic Tooltips"
+    description="Short contextual guidance for common actions."
+    [htmlCode]="basicTooltipHtml"
+    [tsCode]="basicTooltipTs"
+  >
+    <div class="d-flex align-items-center gap-16 flex-wrap">
+      <button mat-flat-button color="primary" matTooltip="Create a new record" matTooltipPosition="above">
+        Create
+      </button>
+      <button mat-icon-button color="primary" matTooltip="Download report" aria-label="Download report">
+        <mat-icon>download</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" matTooltip="Delete permanently" aria-label="Delete">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Dynamic Tooltip"
+    description="Bind tooltip content to form state."
+    [htmlCode]="dynamicTooltipHtml"
+    [tsCode]="dynamicTooltipTs"
+  >
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Tooltip message</mat-label>
+      <input matInput [formControl]="message" />
+    </mat-form-field>
+    <button mat-stroked-button color="primary" [matTooltip]="message.value || ''">
+      Hover for custom message
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Tooltip Positions"
+    description="Place tooltips where they do not block the control."
+    [htmlCode]="positionTooltipHtml"
+    [tsCode]="positionTooltipTs"
+  >
+    <div class="d-flex align-items-center gap-16 flex-wrap">
+      <button mat-stroked-button matTooltip="Shown above" matTooltipPosition="above">Above</button>
+      <button mat-stroked-button matTooltip="Shown below" matTooltipPosition="below">Below</button>
+      <button mat-stroked-button matTooltip="Shown before" matTooltipPosition="before">Before</button>
+      <button mat-stroked-button matTooltip="Shown after" matTooltipPosition="after">After</button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Show And Hide Delay"
+    description="Tune tooltip timing for dense or hover-heavy interfaces."
+    [htmlCode]="delayTooltipHtml"
+    [tsCode]="delayTooltipTs"
+  >
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Show delay</mat-label>
+          <input matInput type="number" [formControl]="showDelay" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Hide delay</mat-label>
+          <input matInput type="number" [formControl]="hideDelay2" />
+        </mat-form-field>
+      </div>
+    </div>
+    <button
+      mat-flat-button
+      color="primary"
+      matTooltip="Delayed tooltip"
+      [matTooltipShowDelay]="showDelay.value || 0"
+      [matTooltipHideDelay]="hideDelay2.value || 0"
+    >
+      Hover with delay
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Disabled Tooltip"
+    description="Turn tooltip behavior on or off from component state."
+    [htmlCode]="disabledTooltipHtml"
+    [tsCode]="disabledTooltipTs"
+  >
+    <div class="d-flex align-items-center gap-16 flex-wrap">
+      <mat-checkbox color="primary" [formControl]="disabled">Disable tooltip</mat-checkbox>
+      <button mat-flat-button color="primary" matTooltip="Tooltip can be disabled" [matTooltipDisabled]="disabled.value || false">
+        Hover me
+      </button>
+    </div>
+  </app-example-panel>
+</div>

@@ -1,0 +1,64 @@
+<page-header
+  [title]="'Slide Toggle'"
+  [icon]="'toggle_on'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Slide Toggle', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="third"
+    title="Primary Toggle"
+    description="A standard setting that is currently enabled."
+    [htmlCode]="emailToggleHtml"
+    [tsCode]="emailToggleTs"
+  >
+    <mat-slide-toggle color="primary" [(ngModel)]="emailAlerts">Email alerts</mat-slide-toggle>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Accent Toggle"
+    description="A secondary setting that can be enabled by the user."
+    [htmlCode]="approveToggleHtml"
+    [tsCode]="approveToggleTs"
+  >
+    <mat-slide-toggle color="accent" [(ngModel)]="autoApprove">Auto approve</mat-slide-toggle>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Warning Toggle"
+    description="A high-impact setting that should be visually distinct."
+    [htmlCode]="maintenanceToggleHtml"
+    [tsCode]="maintenanceToggleTs"
+  >
+    <mat-slide-toggle color="warn" [(ngModel)]="maintenanceMode">Maintenance mode</mat-slide-toggle>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Label Before Toggle"
+    description="Move the label before the switch when it scans better in settings rows."
+    [htmlCode]="labelPositionHtml"
+    [tsCode]="labelPositionTs"
+  >
+    <mat-slide-toggle color="primary" labelPosition="before" [(ngModel)]="compactMode">
+      Compact mode
+    </mat-slide-toggle>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Disabled Toggle"
+    description="Show a read-only setting without hiding it from the user."
+    [htmlCode]="disabledToggleHtml"
+    [tsCode]="disabledToggleTs"
+  >
+    <mat-slide-toggle disabled checked>Locked setting</mat-slide-toggle>
+  </app-example-panel>
+</div>

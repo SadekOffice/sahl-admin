@@ -1,0 +1,133 @@
+<page-header
+  [title]="'Badges'"
+  [icon]="'notifications'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Badges', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="third"
+    title="Text Badge"
+    description="Attach a count to inline text without covering the label."
+    [htmlCode]="textBadgeHtml"
+    [tsCode]="textBadgeTs"
+  >
+    <div matBadge="4" matBadgeOverlap="false" class="d-inline f-w-600">
+      Text with a badge
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Badge Sizes"
+    description="Use small badges for dense UI and large badges for stronger visibility."
+    [htmlCode]="sizeBadgeHtml"
+    [tsCode]="sizeBadgeTs"
+  >
+    <div class="d-flex align-items-center gap-24 flex-wrap">
+      <div matBadge="1" matBadgeSize="small" class="d-inline f-w-600">Small badge</div>
+      <div matBadge="1" matBadgeSize="large" class="d-inline f-w-600">Large badge</div>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Button Badge"
+    description="Show pending work directly on the action that opens it."
+    [htmlCode]="buttonBadgeHtml"
+    [tsCode]="buttonBadgeTs"
+  >
+    <button mat-flat-button color="primary" matBadge="8" matBadgeColor="accent">
+      Review
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Icon Badge"
+    description="Use icon badges for notification counters."
+    [htmlCode]="iconBadgeHtml"
+    [tsCode]="iconBadgeTs"
+  >
+    <button mat-icon-button matBadge="6" matBadgeColor="warn" aria-label="Unread notifications">
+      <mat-icon>notifications</mat-icon>
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Toggle Badge Visibility"
+    description="Hide or show badges based on state."
+    [htmlCode]="toggleBadgeHtml"
+    [tsCode]="toggleBadgeTs"
+  >
+    <button
+      mat-stroked-button
+      color="primary"
+      matBadge="7"
+      [matBadgeHidden]="hidden"
+      (click)="toggleBadgeVisibility()"
+    >
+      Toggle
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Badge Colors"
+    description="Use primary, accent, and warning badges to communicate severity."
+    [htmlCode]="colorBadgeHtml"
+    [tsCode]="colorBadgeTs"
+  >
+    <div class="d-flex align-items-center gap-24 flex-wrap">
+      <button mat-icon-button matBadge="3" matBadgeColor="primary" aria-label="Completed tasks">
+        <mat-icon>task_alt</mat-icon>
+      </button>
+      <button mat-icon-button matBadge="2" matBadgeColor="accent" aria-label="Unread chats">
+        <mat-icon>chat</mat-icon>
+      </button>
+      <button mat-icon-button matBadge="1" matBadgeColor="warn" aria-label="High priority">
+        <mat-icon>priority_high</mat-icon>
+      </button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Badge Positions"
+    description="Place badges before or after the host element."
+    [htmlCode]="positionBadgeHtml"
+    [tsCode]="positionBadgeTs"
+  >
+    <div class="d-flex align-items-center gap-24 flex-wrap">
+      <button mat-flat-button color="primary" matBadge="4" matBadgePosition="before">
+        Before
+      </button>
+      <button mat-flat-button color="primary" matBadge="4" matBadgePosition="after">
+        After
+      </button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Badge Overlap"
+    description="Control whether the badge overlaps the host or sits beside it."
+    [htmlCode]="overlapBadgeHtml"
+    [tsCode]="overlapBadgeTs"
+  >
+    <div class="d-flex align-items-center gap-24 flex-wrap">
+      <button mat-icon-button matBadge="9" matBadgeOverlap="true" aria-label="Overlapping cart badge">
+        <mat-icon>shopping_cart</mat-icon>
+      </button>
+      <button mat-icon-button matBadge="9" matBadgeOverlap="false" aria-label="Non-overlapping cart badge">
+        <mat-icon>shopping_cart</mat-icon>
+      </button>
+    </div>
+  </app-example-panel>
+</div>

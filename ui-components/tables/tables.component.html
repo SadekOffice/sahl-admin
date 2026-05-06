@@ -1,0 +1,423 @@
+<page-header
+  [title]="'Tables'"
+  [icon]="'table_chart'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Tables', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="full"
+    title="Basic Table"
+    description="A clean static table with header and row definitions."
+    [htmlCode]="basicTableHtml"
+    [tsCode]="basicTableTs"
+  >
+    <div class="table-responsive">
+      <table mat-table [dataSource]="elementData" class="w-100">
+        <ng-container matColumnDef="position">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">No.</th>
+          <td mat-cell *matCellDef="let element">{{ element.position }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Name</th>
+          <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="weight">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Weight</th>
+          <td mat-cell *matCellDef="let element">{{ element.weight }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="symbol">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Symbol</th>
+          <td mat-cell *matCellDef="let element">{{ element.symbol }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="elementColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: elementColumns"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Dynamic Columns"
+    description="Render columns from an array instead of writing every column manually."
+    [htmlCode]="dynamicTableHtml"
+    [tsCode]="dynamicTableTs"
+  >
+    <div class="table-responsive">
+      <table mat-table [dataSource]="elementData" class="w-100">
+        @for (column of dynamicColumns; track column) {
+          <ng-container [matColumnDef]="column">
+            <th mat-header-cell *matHeaderCellDef class="f-w-600 text-capitalize">
+              {{ column }}
+            </th>
+            <td mat-cell *matCellDef="let element">{{ element[column] }}</td>
+          </ng-container>
+        }
+
+        <tr mat-header-row *matHeaderRowDef="dynamicColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: dynamicColumns"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Product Table"
+    description="A scannable table with images, progress, status, and row actions."
+    [htmlCode]="productTableHtml"
+    [tsCode]="productTableTs"
+  >
+    <div class="table-responsive">
+      <table mat-table [dataSource]="dataSource1" class="w-100">
+        <ng-container matColumnDef="assigned">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600 f-s-14 p-l-0">Product</th>
+          <td mat-cell *matCellDef="let element" class="p-l-0">
+            <div class="d-flex align-items-center">
+              <img [src]="element.imagePath" alt="product" width="60" class="rounded" />
+              <div class="m-l-16">
+                <h6 class="f-s-14 f-w-600">{{ element.uname }}</h6>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600 f-s-14">Payment</th>
+          <td mat-cell *matCellDef="let element">
+            <h6 class="f-s-16 m-b-4">
+              <span class="text-dark f-w-600">${{ element.budget }} </span>/ 499
+            </h6>
+            <span class="f-s-14 f-w-500 d-block m-b-4">
+              {{ element.budget >= 160 ? 'Full paid' : element.budget > 119 ? 'Partially paid' : 'Cancelled' }}
+            </span>
+            <mat-progress-bar
+              mode="determinate"
+              [value]="element.budget >= 160 ? 80 : element.budget > 119 ? 35 : 50"
+              color="primary"
+            ></mat-progress-bar>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="priority">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600 f-s-14">Status</th>
+          <td mat-cell *matCellDef="let element">
+            <span
+              class="rounded f-w-600 p-6 p-y-4 f-s-12"
+              [class.bg-light-success]="element.priority === 'confirmed'"
+              [class.text-success]="element.priority === 'confirmed'"
+              [class.bg-light-warning]="element.priority === 'cancelled'"
+              [class.text-warning]="element.priority === 'cancelled'"
+              [class.bg-light-error]="element.priority === 'rejected'"
+              [class.text-error]="element.priority === 'rejected'"
+            >
+              {{ element.priority | titlecase }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="budget">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600 f-s-14"></th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button [matMenuTriggerFor]="productMenu" aria-label="Product actions">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #productMenu="matMenu">
+              <button mat-menu-item><mat-icon>add</mat-icon><span>Add</span></button>
+              <button mat-menu-item><mat-icon>edit</mat-icon><span>Edit</span></button>
+              <button mat-menu-item><mat-icon>delete</mat-icon><span>Delete</span></button>
+            </mat-menu>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns1"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns1"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Expandable Rows"
+    description="Reveal extra row detail without leaving the table context."
+    [htmlCode]="expandableTableHtml"
+    [tsCode]="expandableTableTs"
+  >
+    <div class="table-responsive">
+      <table mat-table [dataSource]="elementData" multiTemplateDataRows class="w-100">
+        <ng-container matColumnDef="position">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">No.</th>
+          <td mat-cell *matCellDef="let element">{{ element.position }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Name</th>
+          <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="weight">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Weight</th>
+          <td mat-cell *matCellDef="let element">{{ element.weight }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="symbol">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Symbol</th>
+          <td mat-cell *matCellDef="let element">{{ element.symbol }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="expandedDetail">
+          <td mat-cell *matCellDef="let element" [attr.colspan]="expandedColumns.length">
+            <div class="p-16 bg-light-primary rounded m-y-8" [style.display]="expandedElement === element ? 'block' : 'none'">
+              <div class="f-w-600">{{ element.name }} details</div>
+              <div class="text-muted">Category: {{ element.category }}. Atomic symbol: {{ element.symbol }}.</div>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="expandedColumns"></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: expandedColumns"
+          class="cursor-pointer"
+          (click)="expandedElement = expandedElement === row ? null : row"
+        ></tr>
+        <tr mat-row *matRowDef="let row; columns: expandedDetailColumns"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Footer Row"
+    description="Use footer rows for totals, summaries, and calculated values."
+    [htmlCode]="footerTableHtml"
+    [tsCode]="footerTableTs"
+  >
+    <div class="table-responsive">
+      <table mat-table [dataSource]="elementData" class="w-100">
+        <ng-container matColumnDef="position">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">No.</th>
+          <td mat-cell *matCellDef="let element">{{ element.position }}</td>
+          <td mat-footer-cell *matFooterCellDef class="f-w-600">Total</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Name</th>
+          <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+          <td mat-footer-cell *matFooterCellDef></td>
+        </ng-container>
+
+        <ng-container matColumnDef="weight">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Weight</th>
+          <td mat-cell *matCellDef="let element">{{ element.weight }}</td>
+          <td mat-footer-cell *matFooterCellDef class="f-w-600">{{ getTotalWeight() | number: '1.2-2' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="symbol">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Symbol</th>
+          <td mat-cell *matCellDef="let element">{{ element.symbol }}</td>
+          <td mat-footer-cell *matFooterCellDef></td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="footerColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: footerColumns"></tr>
+        <tr mat-footer-row *matFooterRowDef="footerColumns"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Pagination"
+    description="Paginate large tables while keeping controls attached to the table."
+    [htmlCode]="paginationTableHtml"
+    [tsCode]="paginationTableTs"
+  >
+    <div class="table-responsive">
+      <table mat-table [dataSource]="paginatedDataSource" class="w-100">
+        @for (column of elementColumns; track column) {
+          <ng-container [matColumnDef]="column">
+            <th mat-header-cell *matHeaderCellDef class="f-w-600 text-capitalize">{{ column }}</th>
+            <td mat-cell *matCellDef="let element">{{ element[column] }}</td>
+          </ng-container>
+        }
+
+        <tr mat-header-row *matHeaderRowDef="elementColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: elementColumns"></tr>
+      </table>
+      <mat-paginator [pageSizeOptions]="[5, 10]" [pageSize]="5" showFirstLastButtons></mat-paginator>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Sorting"
+    description="Add sort headers for quick column-based ordering."
+    [htmlCode]="sortingTableHtml"
+    [tsCode]="sortingTableTs"
+  >
+    <div class="table-responsive">
+      <table mat-table [dataSource]="sortedDataSource" matSort class="w-100">
+        @for (column of elementColumns; track column) {
+          <ng-container [matColumnDef]="column">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-w-600 text-capitalize">
+              {{ column }}
+            </th>
+            <td mat-cell *matCellDef="let element">{{ element[column] }}</td>
+          </ng-container>
+        }
+
+        <tr mat-header-row *matHeaderRowDef="elementColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: elementColumns"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Filtering"
+    description="Filter rows using MatTableDataSource."
+    [htmlCode]="filteringTableHtml"
+    [tsCode]="filteringTableTs"
+  >
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Filter</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Search by name, symbol, category" />
+    </mat-form-field>
+
+    <div class="table-responsive">
+      <table mat-table [dataSource]="filteredDataSource" class="w-100">
+        @for (column of elementColumns; track column) {
+          <ng-container [matColumnDef]="column">
+            <th mat-header-cell *matHeaderCellDef class="f-w-600 text-capitalize">{{ column }}</th>
+            <td mat-cell *matCellDef="let element">{{ element[column] }}</td>
+          </ng-container>
+        }
+
+        <tr mat-header-row *matHeaderRowDef="elementColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: elementColumns"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Selection"
+    description="Add checkbox selection for batch actions."
+    [htmlCode]="selectionTableHtml"
+    [tsCode]="selectionTableTs"
+  >
+    <div class="table-responsive">
+      <table mat-table [dataSource]="elementData" class="w-100">
+        <ng-container matColumnDef="select">
+          <th mat-header-cell *matHeaderCellDef>
+            <mat-checkbox
+              color="primary"
+              (change)="$event ? toggleAllRows() : null"
+              [checked]="selection.hasValue() && isAllSelected()"
+              [indeterminate]="selection.hasValue() && !isAllSelected()"
+              [aria-label]="checkboxLabel()"
+            ></mat-checkbox>
+          </th>
+          <td mat-cell *matCellDef="let row">
+            <mat-checkbox
+              color="primary"
+              (click)="$event.stopPropagation()"
+              (change)="$event ? selection.toggle(row) : null"
+              [checked]="selection.isSelected(row)"
+              [aria-label]="checkboxLabel(row)"
+            ></mat-checkbox>
+          </td>
+        </ng-container>
+
+        @for (column of elementColumns; track column) {
+          <ng-container [matColumnDef]="column">
+            <th mat-header-cell *matHeaderCellDef class="f-w-600 text-capitalize">{{ column }}</th>
+            <td mat-cell *matCellDef="let element">{{ element[column] }}</td>
+          </ng-container>
+        }
+
+        <tr mat-header-row *matHeaderRowDef="selectionColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: selectionColumns" (click)="selection.toggle(row)"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Multi Header"
+    description="Group related columns under a second header row."
+    [htmlCode]="multiHeaderTableHtml"
+    [tsCode]="multiHeaderTableTs"
+  >
+    <div class="table-responsive">
+      <table mat-table [dataSource]="elementData" class="w-100">
+        <ng-container matColumnDef="identityGroup">
+          <th mat-header-cell *matHeaderCellDef colspan="2" class="text-center f-w-600 bg-light-primary">
+            Identity
+          </th>
+        </ng-container>
+
+        <ng-container matColumnDef="detailGroup">
+          <th mat-header-cell *matHeaderCellDef colspan="2" class="text-center f-w-600 bg-light-success">
+            Details
+          </th>
+        </ng-container>
+
+        @for (column of multiHeaderColumns; track column) {
+          <ng-container [matColumnDef]="column">
+            <th mat-header-cell *matHeaderCellDef class="f-w-600 text-capitalize">{{ column }}</th>
+            <td mat-cell *matCellDef="let element">{{ element[column] }}</td>
+          </ng-container>
+        }
+
+        <tr mat-header-row *matHeaderRowDef="multiHeaderGroupColumns"></tr>
+        <tr mat-header-row *matHeaderRowDef="multiHeaderColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: multiHeaderColumns"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Sticky Header And Column"
+    description="Keep important headers and identifiers visible while scrolling."
+    [htmlCode]="stickyTableHtml"
+    [tsCode]="stickyTableTs"
+  >
+    <div class="table-responsive" style="max-height: 320px; overflow: auto">
+      <table mat-table [dataSource]="elementData" class="w-100">
+        <ng-container matColumnDef="position" sticky>
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">No.</th>
+          <td mat-cell *matCellDef="let element">{{ element.position }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Name</th>
+          <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="weight">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Weight</th>
+          <td mat-cell *matCellDef="let element">{{ element.weight }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="symbol">
+          <th mat-header-cell *matHeaderCellDef class="f-w-600">Symbol</th>
+          <td mat-cell *matCellDef="let element">{{ element.symbol }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="stickyColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: stickyColumns"></tr>
+      </table>
+    </div>
+  </app-example-panel>
+</div>

@@ -1,0 +1,72 @@
+<page-header
+  [title]="'Toastr'"
+  [icon]="'notifications_active'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Toastr', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="third"
+    title="Success Toast"
+    description="Confirm a task completed successfully."
+    [htmlCode]="successToastHtml"
+    [tsCode]="successToastTs"
+  >
+    <button mat-flat-button color="primary" (click)="showToast('success')">
+      Success Toast
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Warning Toast"
+    description="Warn users before a condition becomes a problem."
+    [htmlCode]="warningToastHtml"
+    [tsCode]="warningToastTs"
+  >
+    <button mat-flat-button color="accent" (click)="showToast('warning')">
+      Warning Toast
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Error Toast"
+    description="Tell users when an action failed and needs attention."
+    [htmlCode]="errorToastHtml"
+    [tsCode]="errorToastTs"
+  >
+    <button mat-flat-button color="warn" (click)="showToast('error')">
+      Error Toast
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Persistent Toast"
+    description="Keep an important toast visible until the user responds."
+    [htmlCode]="persistentToastHtml"
+    [tsCode]="persistentToastTs"
+  >
+    <button mat-stroked-button color="warn" (click)="showPersistentToast()">
+      Persistent Toast
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Bottom Toast"
+    description="Use bottom-center feedback for background tasks."
+    [htmlCode]="bottomToastHtml"
+    [tsCode]="bottomToastTs"
+  >
+    <button mat-stroked-button color="primary" (click)="showBottomToast()">
+      Bottom Toast
+    </button>
+  </app-example-panel>
+</div>

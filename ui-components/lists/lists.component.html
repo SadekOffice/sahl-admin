@@ -1,0 +1,134 @@
+<page-header
+  [title]="'Lists'"
+  [icon]="'list'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Lists', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="third"
+    title="Basic List"
+    description="A simple vertical list for short items."
+    [htmlCode]="basicListHtml"
+    [tsCode]="basicListTs"
+  >
+    <mat-list role="list">
+      <mat-list-item role="listitem">Item 1</mat-list-item>
+      <mat-list-item role="listitem">Item 2</mat-list-item>
+      <mat-list-item role="listitem">Item 3</mat-list-item>
+    </mat-list>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Two Line List"
+    description="Use secondary text to add supporting details."
+    [htmlCode]="twoLineListHtml"
+    [tsCode]="twoLineListTs"
+  >
+    <mat-list>
+      <mat-list-item>
+        <span matListItemTitle class="f-s-16 f-w-600">Design review</span>
+        <span matListItemLine>Today at 2:00 PM</span>
+      </mat-list-item>
+      <mat-list-item>
+        <span matListItemTitle class="f-s-16 f-w-600">Release checklist</span>
+        <span matListItemLine>Tomorrow at 10:30 AM</span>
+      </mat-list-item>
+    </mat-list>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="List With Sections"
+    description="Group related list content with clear subheaders."
+    [htmlCode]="sectionListHtml"
+    [tsCode]="sectionListTs"
+  >
+    <mat-list>
+      <div mat-subheader class="f-w-600">Folders</div>
+      @for (folder of folders; track folder.name) {
+        <mat-list-item>
+          <mat-icon matListItemIcon>folder</mat-icon>
+          <div matListItemTitle class="f-w-600">{{ folder.name }}</div>
+          <div matListItemLine>{{ folder.updated | date }}</div>
+        </mat-list-item>
+      }
+      <mat-divider></mat-divider>
+      <div mat-subheader class="f-w-600 m-t-12">Notes</div>
+      @for (note of notes; track note.name) {
+        <mat-list-item>
+          <mat-icon matListItemIcon>description</mat-icon>
+          <div matListItemTitle class="f-w-600">{{ note.name }}</div>
+          <div matListItemLine>{{ note.updated | date }}</div>
+        </mat-list-item>
+      }
+    </mat-list>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Selectable List"
+    description="Use selection lists when users choose one or more options."
+    [htmlCode]="selectionListHtml"
+    [tsCode]="selectionListTs"
+  >
+    <mat-selection-list #shoes>
+      @for (shoe of typesOfShoes; track shoe) {
+        <mat-list-option>{{ shoe }}</mat-list-option>
+      }
+    </mat-selection-list>
+    <p class="f-w-600 p-16 bg-light-primary rounded m-t-16">
+      Selected: {{ shoes.selectedOptions.selected.length }}
+    </p>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="List With Actions"
+    description="Attach row actions while preserving readable primary content."
+    [htmlCode]="actionListHtml"
+    [tsCode]="actionListTs"
+  >
+    <mat-list>
+      @for (task of tasks; track task.title) {
+        <mat-list-item>
+          <mat-icon matListItemIcon color="primary">task_alt</mat-icon>
+          <div matListItemTitle class="f-w-600">{{ task.title }}</div>
+          <div matListItemLine>{{ task.owner }} - {{ task.status }}</div>
+          <button mat-icon-button matListItemMeta aria-label="Task actions">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </mat-list-item>
+      }
+    </mat-list>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Navigation List"
+    description="Use nav lists for compact sidebar or settings navigation."
+    [htmlCode]="navListHtml"
+    [tsCode]="navListTs"
+  >
+    <mat-nav-list>
+      <a mat-list-item href="#">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+      <a mat-list-item href="#">
+        <mat-icon matListItemIcon>security</mat-icon>
+        <span matListItemTitle>Permissions</span>
+      </a>
+      <a mat-list-item href="#">
+        <mat-icon matListItemIcon>settings</mat-icon>
+        <span matListItemTitle>Settings</span>
+      </a>
+    </mat-nav-list>
+  </app-example-panel>
+</div>

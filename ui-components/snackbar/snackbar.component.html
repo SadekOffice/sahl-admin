@@ -1,0 +1,77 @@
+<page-header
+  [title]="'Snackbar'"
+  [icon]="'chat_bubble'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Snackbar', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="full"
+    title="Snackbar Message"
+    description="Short feedback for completed actions without blocking the screen."
+    [htmlCode]="htmlCode"
+    [tsCode]="tsCode"
+  >
+    <mat-card class="b-1 shadow-none">
+      <mat-card-content class="d-flex align-items-center justify-content-between gap-16 flex-wrap">
+        <div>
+          <h3 class="f-s-18 f-w-600 m-b-4">Save profile changes</h3>
+          <p class="text-muted m-0">Shows a temporary confirmation with an action.</p>
+        </div>
+        <button mat-flat-button color="primary" (click)="openSnackBar()">
+          Show Snackbar
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Snackbar With Action"
+    description="Let users respond quickly to a lightweight message."
+    [htmlCode]="actionHtml"
+    [tsCode]="actionTs"
+  >
+    <button mat-flat-button color="primary" (click)="openActionSnackBar()">
+      Show With Action
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Positioned Snackbar"
+    description="Choose a position that avoids covering primary controls."
+    [htmlCode]="positionHtml"
+    [tsCode]="positionTs"
+  >
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Horizontal</mat-label>
+          <mat-select [(value)]="horizontalPosition">
+            <mat-option value="start">Start</mat-option>
+            <mat-option value="center">Center</mat-option>
+            <mat-option value="end">End</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Vertical</mat-label>
+          <mat-select [(value)]="verticalPosition">
+            <mat-option value="top">Top</mat-option>
+            <mat-option value="bottom">Bottom</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <button mat-flat-button color="primary" (click)="openPositionedSnackBar()">
+      Show Positioned
+    </button>
+  </app-example-panel>
+</div>

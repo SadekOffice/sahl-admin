@@ -1,0 +1,58 @@
+<page-header
+  [title]="'Dialog'"
+  [icon]="'open_in_new'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Dialog', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="full"
+    title="Confirmation Dialog"
+    description="Use dialogs for focused decisions that need an explicit response."
+    [htmlCode]="htmlCode"
+    [tsCode]="tsCode"
+  >
+    <mat-card class="b-1 shadow-none">
+      <mat-card-content class="d-flex align-items-center justify-content-between gap-16 flex-wrap">
+        <div>
+          <h3 class="f-s-18 f-w-600 m-b-4">Archive inactive user</h3>
+          <p class="text-muted m-0">Keep the audit trail and remove login access.</p>
+        </div>
+        <button mat-flat-button color="primary" (click)="openDialog()">
+          Open Dialog
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    <p class="f-w-600 p-16 bg-light-primary rounded m-t-16">{{ result }}</p>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Information Dialog"
+    description="Use a simple dialog when the user only needs to acknowledge a message."
+    [htmlCode]="infoHtml"
+    [tsCode]="infoTs"
+  >
+    <button mat-stroked-button color="primary" (click)="openInfoDialog()">
+      Open Info Dialog
+    </button>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Form Dialog"
+    description="Use wider dialogs for short focused forms without leaving the page."
+    [htmlCode]="panelHtml"
+    [tsCode]="panelTs"
+  >
+    <button mat-flat-button color="primary" (click)="openPanelDialog()">
+      Open Form Dialog
+    </button>
+  </app-example-panel>
+</div>

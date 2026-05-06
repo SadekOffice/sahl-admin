@@ -1,0 +1,166 @@
+<page-header
+  [title]="'Form Elements'"
+  [icon]="'dynamic_form'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'Forms', url: '/forms/elements' },
+    { label: 'Elements', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel span="half" title="Inputs And Textarea" description="Outlined text, email, prefix/suffix, and multiline fields." [htmlCode]="inputHtml" [tsCode]="inputTs">
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Full Name</mat-label>
+          <input matInput placeholder="Ayesha Rahman" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Budget</mat-label>
+          <span matTextPrefix>$&nbsp;</span>
+          <input matInput type="number" value="2500" />
+          <span matTextSuffix>.00</span>
+        </mat-form-field>
+      </div>
+      <div class="col-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Notes</mat-label>
+          <textarea matInput rows="3" placeholder="Add notes for reviewers"></textarea>
+        </mat-form-field>
+      </div>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Select Controls" description="Single-select fields for role and department choices." [htmlCode]="selectHtml" [tsCode]="selectTs">
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Role</mat-label>
+          <mat-select [(ngModel)]="selectedRole">
+            <mat-option value="viewer">Viewer</mat-option>
+            <mat-option value="manager">Manager</mat-option>
+            <mat-option value="admin">Admin</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Department</mat-label>
+          <mat-select [(ngModel)]="selectedDepartment">
+            <mat-option value="engineering">Engineering</mat-option>
+            <mat-option value="finance">Finance</mat-option>
+            <mat-option value="operations">Operations</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Autocomplete" description="Suggest known values while allowing fast keyboard input." [htmlCode]="autocompleteHtml" [tsCode]="autocompleteTs">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Assignee</mat-label>
+      <input matInput [formControl]="assigneeControl" [matAutocomplete]="auto" />
+      <mat-autocomplete #auto="matAutocomplete">
+        @for (assignee of assignees; track assignee) {
+          <mat-option [value]="assignee">{{ assignee }}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Checkbox And Radio" description="Use checkbox for independent choices and radio for one-of-many decisions." [htmlCode]="checkboxRadioHtml" [tsCode]="checkboxRadioTs">
+    <div class="d-flex flex-col gap-16">
+      <mat-checkbox color="primary" [(ngModel)]="notifications">Send notifications</mat-checkbox>
+      <mat-radio-group [(ngModel)]="selectedStatus" class="d-flex gap-16 flex-wrap">
+        <mat-radio-button color="primary" value="active">Active</mat-radio-button>
+        <mat-radio-button color="primary" value="paused">Paused</mat-radio-button>
+        <mat-radio-button color="primary" value="archived">Archived</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Basic Datepicker" description="A single-date picker for due dates, reminders, and schedules." [htmlCode]="datepickerHtml" [tsCode]="datepickerTs">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Reminder date</mat-label>
+      <input matInput [matDatepicker]="picker" [(ngModel)]="reminderDate" />
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Date Range Picker" description="Pick a start and end date for campaigns or access windows." [htmlCode]="dateRangeHtml" [tsCode]="dateRangeTs">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Campaign range</mat-label>
+      <mat-date-range-input [rangePicker]="rangePicker">
+        <input matStartDate [(ngModel)]="rangeStart" placeholder="Start date" />
+        <input matEndDate [(ngModel)]="rangeEnd" placeholder="End date" />
+      </mat-date-range-input>
+      <mat-datepicker-toggle matIconSuffix [for]="rangePicker"></mat-datepicker-toggle>
+      <mat-date-range-picker #rangePicker></mat-date-range-picker>
+    </mat-form-field>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Toggle And Slider" description="Immediate settings and numeric adjustment controls." [htmlCode]="sliderToggleHtml" [tsCode]="sliderToggleTs">
+    <mat-slide-toggle color="primary" [(ngModel)]="enabled">Enable campaign</mat-slide-toggle>
+    <div class="m-t-24">
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="f-w-600">Score</span>
+        <span class="bg-light-primary text-primary rounded p-x-12 p-y-4 f-w-600">{{ score }}</span>
+      </div>
+      <mat-slider min="0" max="100" step="1" discrete class="w-100">
+        <input matSliderThumb [(ngModel)]="score" />
+      </mat-slider>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="full" title="All Elements In One Form" description="A complete form using common Material form controls together." [htmlCode]="allElementsHtml" [tsCode]="allElementsTs">
+    <form>
+      <div class="row">
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Full Name</mat-label>
+            <input matInput placeholder="Ayesha Rahman" />
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Role</mat-label>
+            <mat-select [(ngModel)]="selectedRole" name="allRole">
+              <mat-option value="viewer">Viewer</mat-option>
+              <mat-option value="manager">Manager</mat-option>
+              <mat-option value="admin">Admin</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Start date</mat-label>
+            <input matInput [matDatepicker]="allPicker" [(ngModel)]="selectedDate" name="allDate" />
+            <mat-datepicker-toggle matIconSuffix [for]="allPicker"></mat-datepicker-toggle>
+            <mat-datepicker #allPicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-checkbox color="primary" [(ngModel)]="notifications" name="allNotifications">Notify user</mat-checkbox>
+        </div>
+        <div class="col-md-6">
+          <mat-slide-toggle color="primary" [(ngModel)]="enabled" name="allEnabled">Active status</mat-slide-toggle>
+        </div>
+        <div class="col-12 m-t-16">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Notes</mat-label>
+            <textarea matInput rows="3" placeholder="Add approval notes"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="d-flex align-items-center justify-content-end gap-12">
+        <button mat-stroked-button type="button">Cancel</button>
+        <button mat-flat-button color="primary" type="button">Submit</button>
+      </div>
+    </form>
+  </app-example-panel>
+</div>

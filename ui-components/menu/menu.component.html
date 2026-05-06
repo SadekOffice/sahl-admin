@@ -1,0 +1,118 @@
+<page-header
+  [title]="'Menus'"
+  [icon]="'more_vert'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Menus', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="third"
+    title="Basic Menu"
+    description="A small action menu opened from a button."
+    [htmlCode]="basicMenuHtml"
+    [tsCode]="basicMenuTs"
+  >
+    <button mat-flat-button color="primary" [matMenuTriggerFor]="basicMenu">
+      Actions
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    <mat-menu #basicMenu="matMenu">
+      <button mat-menu-item>View details</button>
+      <button mat-menu-item>Duplicate</button>
+    </mat-menu>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Icon Menu"
+    description="Use icon-triggered menus for row and card actions."
+    [htmlCode]="iconMenuHtml"
+    [tsCode]="iconMenuTs"
+  >
+    <button mat-icon-button [matMenuTriggerFor]="iconMenu" aria-label="More actions">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <mat-menu #iconMenu="matMenu">
+      <button mat-menu-item>
+        <mat-icon>edit</mat-icon>
+        <span>Edit</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>archive</mat-icon>
+        <span>Archive</span>
+      </button>
+      <button mat-menu-item class="text-error">
+        <mat-icon>delete</mat-icon>
+        <span>Delete</span>
+      </button>
+    </mat-menu>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Positioned Menu"
+    description="Control where the menu opens relative to its trigger."
+    [htmlCode]="positionMenuHtml"
+    [tsCode]="positionMenuTs"
+  >
+    <button mat-stroked-button color="primary" [matMenuTriggerFor]="positionMenu">
+      Positioned
+    </button>
+    <mat-menu #positionMenu="matMenu" xPosition="before" yPosition="below">
+      <button mat-menu-item>Before</button>
+      <button mat-menu-item>Below</button>
+    </mat-menu>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Nested Menu"
+    description="Group related options without overloading the first menu."
+    [htmlCode]="nestedMenuHtml"
+    [tsCode]="nestedMenuTs"
+  >
+    <button mat-flat-button color="primary" [matMenuTriggerFor]="adminMenu">
+      Admin Menu
+      <mat-icon>expand_more</mat-icon>
+    </button>
+
+    <mat-menu #adminMenu="matMenu">
+      <button mat-menu-item [matMenuTriggerFor]="userMenu">Users</button>
+      <button mat-menu-item [matMenuTriggerFor]="reportMenu">Reports</button>
+    </mat-menu>
+
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item>Create user</button>
+      <button mat-menu-item>Invite user</button>
+      <button mat-menu-item>Deactivate user</button>
+    </mat-menu>
+
+    <mat-menu #reportMenu="matMenu">
+      <button mat-menu-item>Daily report</button>
+      <button mat-menu-item>Audit report</button>
+      <button mat-menu-item>Export CSV</button>
+    </mat-menu>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Disabled Menu Item"
+    description="Disable unavailable actions while leaving their location predictable."
+    [htmlCode]="disabledMenuHtml"
+    [tsCode]="disabledMenuTs"
+  >
+    <button mat-stroked-button color="primary" [matMenuTriggerFor]="disabledMenu">
+      File Actions
+    </button>
+    <mat-menu #disabledMenu="matMenu">
+      <button mat-menu-item>Open</button>
+      <button mat-menu-item disabled>Archive</button>
+      <button mat-menu-item>Share</button>
+    </mat-menu>
+  </app-example-panel>
+</div>

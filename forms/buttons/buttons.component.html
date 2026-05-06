@@ -1,0 +1,111 @@
+<page-header
+  [title]="'Buttons'"
+  [icon]="'smart_button'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'Forms', url: '/forms/elements' },
+    { label: 'Buttons', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel span="half" title="Outlined" description="Low-emphasis actions with clear colored borders." [htmlCode]="outlinedHtml" [tsCode]="outlinedTs">
+    <div class="d-flex align-items-center justify-content-center gap-8 flex-wrap">
+      <button mat-stroked-button class="border-primary text-primary">Primary</button>
+      <button mat-stroked-button class="border-secondary text-secondary">Secondary</button>
+      <button mat-stroked-button class="border-warning text-warning">Warning</button>
+      <button mat-stroked-button class="border-error text-error">Error</button>
+      <button mat-stroked-button class="border-success text-success">Success</button>
+      <button mat-stroked-button disabled>Disabled</button>
+      <button mat-stroked-button color="primary">Link</button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Flat" description="High-emphasis actions with filled surfaces." [htmlCode]="flatHtml" [tsCode]="flatTs">
+    <div class="d-flex align-items-center justify-content-center gap-8 flex-wrap">
+      <button mat-flat-button class="bg-primary text-white">Primary</button>
+      <button mat-flat-button class="bg-secondary text-white">Secondary</button>
+      <button mat-flat-button class="bg-warning text-white">Warning</button>
+      <button mat-flat-button class="bg-error text-white">Error</button>
+      <button mat-flat-button class="bg-success text-white">Success</button>
+      <button mat-flat-button disabled>Disabled</button>
+      <button mat-flat-button color="primary">Link</button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Raised" description="Filled buttons with elevation for primary page actions." [htmlCode]="raisedHtml" [tsCode]="raisedTs">
+    <div class="d-flex align-items-center justify-content-center gap-8 flex-wrap">
+      <button mat-raised-button color="primary">Primary</button>
+      <button mat-raised-button color="accent">Secondary</button>
+      <button mat-raised-button color="warn">Warning</button>
+      <button mat-raised-button class="bg-error text-white">Error</button>
+      <button mat-raised-button class="bg-success text-white">Success</button>
+      <button mat-raised-button disabled>Disabled</button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Basic" description="Text-only buttons for toolbar and inline actions." [htmlCode]="basicHtml" [tsCode]="basicTs">
+    <div class="d-flex align-items-center justify-content-center gap-8 flex-wrap">
+      <button mat-button color="primary">Primary</button>
+      <button mat-button color="accent">Secondary</button>
+      <button mat-button class="text-warning">Warning</button>
+      <button mat-button color="warn">Error</button>
+      <button mat-button class="text-success">Success</button>
+      <button mat-button disabled>Disabled</button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Icon" description="Icon-only actions for dense toolbars and table rows." [htmlCode]="iconHtml" [tsCode]="iconTs">
+    <div class="d-flex align-items-center justify-content-center gap-24 flex-wrap">
+      <button mat-icon-button color="primary" aria-label="Home"><mat-icon>home</mat-icon></button>
+      <button mat-icon-button color="accent" aria-label="Tune"><mat-icon>tune</mat-icon></button>
+      <button mat-icon-button aria-label="Apps"><mat-icon>apps</mat-icon></button>
+      <button mat-icon-button color="warn" aria-label="Favorite"><mat-icon>favorite</mat-icon></button>
+      <button mat-icon-button disabled aria-label="Chat"><mat-icon>chat</mat-icon></button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Fab" description="Floating action buttons for the main action on a surface." [htmlCode]="fabHtml" [tsCode]="fabTs">
+    <div class="d-flex align-items-center justify-content-center gap-24 flex-wrap">
+      <button mat-fab color="primary" aria-label="Delete"><mat-icon>delete</mat-icon></button>
+      <button mat-fab color="accent" aria-label="Bookmark"><mat-icon>bookmark</mat-icon></button>
+      <button mat-fab class="bg-warning text-white" aria-label="Home"><mat-icon>home</mat-icon></button>
+      <button mat-fab color="warn" aria-label="Favorite"><mat-icon>favorite</mat-icon></button>
+      <button mat-fab class="bg-success text-white" aria-label="Signal"><mat-icon>wifi_tethering</mat-icon></button>
+      <button mat-fab disabled aria-label="Disabled"><mat-icon>accessibility_new</mat-icon></button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Mini Fab" description="Compact floating actions for tight layouts." [htmlCode]="miniFabHtml" [tsCode]="miniFabTs">
+    <div class="d-flex align-items-center justify-content-center gap-24 flex-wrap">
+      <button mat-mini-fab color="primary" aria-label="Delete"><mat-icon>delete</mat-icon></button>
+      <button mat-mini-fab color="accent" aria-label="Bookmark"><mat-icon>bookmark</mat-icon></button>
+      <button mat-mini-fab class="bg-warning text-white" aria-label="Home"><mat-icon>home</mat-icon></button>
+      <button mat-mini-fab color="warn" aria-label="Signal"><mat-icon>wifi_tethering</mat-icon></button>
+      <button mat-mini-fab class="bg-success text-white" aria-label="Home secondary"><mat-icon>home</mat-icon></button>
+      <button mat-mini-fab disabled aria-label="Disabled"><mat-icon>accessibility_new</mat-icon></button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel span="half" title="Extended Fab" description="FABs with labels for actions that need more clarity." [htmlCode]="extendedFabHtml" [tsCode]="extendedFabTs">
+    <div class="d-flex align-items-center justify-content-center gap-24 flex-wrap">
+      <button mat-fab extended color="primary">
+        <mat-icon>delete</mat-icon>
+        Delete
+      </button>
+      <button mat-fab extended color="accent">
+        <mat-icon>bookmark</mat-icon>
+        Bookmark
+      </button>
+      <button mat-fab extended class="bg-light-primary text-primary">
+        <mat-icon>home</mat-icon>
+        Home
+      </button>
+      <button mat-fab extended disabled>
+        <mat-icon>favorite</mat-icon>
+        Heart
+      </button>
+    </div>
+  </app-example-panel>
+</div>

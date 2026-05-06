@@ -1,0 +1,151 @@
+<page-header
+  [title]="'Forms'"
+  [icon]="'dynamic_form'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Forms', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="half"
+    title="Text Inputs"
+    description="Simple outlined inputs for common text fields."
+    [htmlCode]="inputHtml"
+    [tsCode]="inputTs"
+  >
+    <div class="row">
+      <div class="col-lg-6">
+        <mat-form-field appearance="outline" class="w-100" color="primary">
+          <mat-label>Full Name</mat-label>
+          <input matInput placeholder="Enter full name" />
+        </mat-form-field>
+      </div>
+      <div class="col-lg-6">
+        <mat-form-field appearance="outline" class="w-100" color="primary">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" placeholder="name@company.com" />
+        </mat-form-field>
+      </div>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Select Fields"
+    description="Use selects when users choose from a controlled option set."
+    [htmlCode]="selectHtml"
+    [tsCode]="selectTs"
+  >
+    <div class="row">
+      <div class="col-lg-4">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Country</mat-label>
+          <mat-select [(value)]="selectedCountry">
+            @for (option of country; track option.value) {
+              <mat-option [value]="option.value">{{ option.viewValue }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-lg-4">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>State</mat-label>
+          <mat-select [(value)]="selectedState">
+            @for (option of state; track option.value) {
+              <mat-option [value]="option.value">{{ option.viewValue }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-lg-4">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>City</mat-label>
+          <mat-select [(value)]="selectedCity">
+            @for (option of city; track option.value) {
+              <mat-option [value]="option.value">{{ option.viewValue }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Checkbox And Actions"
+    description="A compact confirmation control with clear form actions."
+    [htmlCode]="checkboxHtml"
+    [tsCode]="checkboxTs"
+  >
+    <div class="d-flex align-items-center gap-12 flex-wrap">
+      <mat-checkbox color="primary">Send welcome email</mat-checkbox>
+      <button mat-flat-button color="primary">Submit</button>
+      <button mat-stroked-button color="warn">Cancel</button>
+    </div>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Textarea"
+    description="Use textareas for longer, multi-line input."
+    [htmlCode]="textareaHtml"
+    [tsCode]="textareaTs"
+  >
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Notes</mat-label>
+      <textarea matInput rows="4" placeholder="Add internal notes"></textarea>
+    </mat-form-field>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Radio Group"
+    description="Use radio buttons when only one visible option can be selected."
+    [htmlCode]="radioHtml"
+    [tsCode]="radioTs"
+  >
+    <mat-radio-group [(ngModel)]="selectedRole" class="d-flex gap-16 flex-wrap">
+      <mat-radio-button color="primary" value="admin">Admin</mat-radio-button>
+      <mat-radio-button color="primary" value="manager">Manager</mat-radio-button>
+      <mat-radio-button color="primary" value="viewer">Viewer</mat-radio-button>
+    </mat-radio-group>
+    <p class="f-w-600 p-16 bg-light-primary rounded m-t-16">Selected role: {{ selectedRole }}</p>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Autocomplete"
+    description="Help users find a known value while still typing naturally."
+    [htmlCode]="autocompleteHtml"
+    [tsCode]="autocompleteTs"
+  >
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Assignee</mat-label>
+      <input matInput [formControl]="assigneeControl" [matAutocomplete]="auto" />
+      <mat-autocomplete #auto="matAutocomplete">
+        @for (assignee of assignees; track assignee) {
+          <mat-option [value]="assignee">{{ assignee }}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Prefix And Suffix"
+    description="Add clear context directly inside numeric and formatted inputs."
+    [htmlCode]="prefixSuffixHtml"
+    [tsCode]="prefixSuffixTs"
+  >
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Budget</mat-label>
+      <span matTextPrefix>$&nbsp;</span>
+      <input matInput type="number" value="2500" />
+      <span matTextSuffix>.00</span>
+    </mat-form-field>
+  </app-example-panel>
+</div>

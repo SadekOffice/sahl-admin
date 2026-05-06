@@ -1,0 +1,116 @@
+<page-header
+  [title]="'Tabs'"
+  [icon]="'tab'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Tabs', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="full"
+    title="Content Tabs"
+    description="Keep related panels close while reducing vertical noise."
+    [htmlCode]="htmlCode"
+    [tsCode]="tsCode"
+  >
+    <mat-card class="b-1 shadow-none">
+      <mat-card-content>
+        <mat-tab-group animationDuration="200ms">
+          <mat-tab label="Overview">
+            <div class="p-t-24">
+              <h3 class="f-s-18 f-w-600 m-b-8">Account summary</h3>
+              <p class="text-muted m-0">A compact snapshot of status, plan, and ownership.</p>
+            </div>
+          </mat-tab>
+          <mat-tab label="Activity">
+            <div class="p-t-24">
+              <mat-list>
+                <mat-list-item>
+                  <mat-icon matListItemIcon>login</mat-icon>
+                  <div matListItemTitle>Signed in</div>
+                  <div matListItemLine>Today, 9:30 AM</div>
+                </mat-list-item>
+                <mat-list-item>
+                  <mat-icon matListItemIcon>edit</mat-icon>
+                  <div matListItemTitle>Updated role</div>
+                  <div matListItemLine>Yesterday, 4:12 PM</div>
+                </mat-list-item>
+              </mat-list>
+            </div>
+          </mat-tab>
+          <mat-tab label="Settings">
+            <div class="p-t-24 d-flex align-items-center gap-16 flex-wrap">
+              <button mat-flat-button color="primary">Save</button>
+              <button mat-stroked-button>Reset</button>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+      </mat-card-content>
+    </mat-card>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Dynamic Tabs"
+    description="Render tabs from data and bind the selected index."
+    [htmlCode]="dynamicHtml"
+    [tsCode]="dynamicTs"
+  >
+    <mat-tab-group [(selectedIndex)]="selectedIndex" animationDuration="200ms">
+      @for (tab of dynamicTabs; track tab) {
+        <mat-tab [label]="tab">
+          <div class="p-t-24">
+            <h3 class="f-s-18 f-w-600 m-b-8">{{ tab }}</h3>
+            <p class="text-muted m-0">Selected index: {{ selectedIndex }}</p>
+          </div>
+        </mat-tab>
+      }
+    </mat-tab-group>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Icon Tabs"
+    description="Add icons when labels benefit from faster recognition."
+    [htmlCode]="iconHtml"
+    [tsCode]="iconTs"
+  >
+    <mat-tab-group animationDuration="200ms">
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon class="m-r-8">person</mat-icon>
+          Profile
+        </ng-template>
+        <div class="p-t-24">Profile settings</div>
+      </mat-tab>
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon class="m-r-8">security</mat-icon>
+          Security
+        </ng-template>
+        <div class="p-t-24">Security settings</div>
+      </mat-tab>
+    </mat-tab-group>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Disabled Tab"
+    description="Show unavailable content without changing tab order."
+    [htmlCode]="disabledHtml"
+    [tsCode]="disabledTs"
+  >
+    <mat-tab-group animationDuration="200ms">
+      <mat-tab label="Active">
+        <div class="p-t-24">Available tab content</div>
+      </mat-tab>
+      <mat-tab label="Disabled" disabled>
+        <div class="p-t-24">Disabled content</div>
+      </mat-tab>
+    </mat-tab-group>
+  </app-example-panel>
+</div>

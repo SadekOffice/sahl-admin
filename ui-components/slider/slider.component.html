@@ -1,0 +1,75 @@
+<page-header
+  [title]="'Slider'"
+  [icon]="'tune'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Slider', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="half"
+    title="Priority Slider"
+    description="A discrete percentage-style value."
+    [htmlCode]="prioritySliderHtml"
+    [tsCode]="prioritySliderTs"
+  >
+    <div class="d-flex align-items-center justify-content-between m-b-16">
+      <span class="f-w-600">Priority score</span>
+      <span class="bg-light-primary text-primary rounded p-x-12 p-y-4 f-w-600">{{ priority }}</span>
+    </div>
+    <mat-slider min="0" max="100" step="1" discrete class="w-100">
+      <input matSliderThumb [(ngModel)]="priority" />
+    </mat-slider>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Budget Slider"
+    description="A larger numeric range with readable feedback."
+    [htmlCode]="budgetSliderHtml"
+    [tsCode]="budgetSliderTs"
+  >
+    <div class="d-flex align-items-center justify-content-between m-b-16">
+      <span class="f-w-600">Monthly budget</span>
+      <span class="bg-light-success text-success rounded p-x-12 p-y-4 f-w-600">${{ budget }}</span>
+    </div>
+    <mat-slider min="1000" max="10000" step="100" discrete class="w-100">
+      <input matSliderThumb [(ngModel)]="budget" />
+    </mat-slider>
+  </app-example-panel>
+
+  <app-example-panel
+    span="full"
+    title="Range Slider"
+    description="Use two thumbs when users set a minimum and maximum."
+    [htmlCode]="rangeSliderHtml"
+    [tsCode]="rangeSliderTs"
+  >
+    <div class="d-flex align-items-center justify-content-between m-b-16">
+      <span class="f-w-600">Access window</span>
+      <span class="bg-light-primary text-primary rounded p-x-12 p-y-4 f-w-600">
+        {{ minAccess }} - {{ maxAccess }}
+      </span>
+    </div>
+    <mat-slider min="0" max="100" step="5" discrete class="w-100">
+      <input matSliderStartThumb [(ngModel)]="minAccess" />
+      <input matSliderEndThumb [(ngModel)]="maxAccess" />
+    </mat-slider>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Disabled Slider"
+    description="Show locked numeric settings in a clear read-only state."
+    [htmlCode]="disabledSliderHtml"
+    [tsCode]="disabledSliderTs"
+  >
+    <mat-slider min="0" max="100" disabled class="w-100">
+      <input matSliderThumb value="45" />
+    </mat-slider>
+  </app-example-panel>
+</div>

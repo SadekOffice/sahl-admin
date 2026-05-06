@@ -1,0 +1,52 @@
+<page-header
+  [title]="'Horizontal Forms'"
+  [icon]="'view_stream'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'Forms', url: '/forms/elements' },
+    { label: 'Horizontal Form', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel span="full" title="Horizontal User Form" description="Use horizontal forms when labels need a predictable left column." [htmlCode]="horizontalHtml" [tsCode]="horizontalTs">
+    <form>
+      <div class="row align-items-center m-b-16">
+        <div class="col-md-3"><mat-label class="f-w-600">Full Name</mat-label></div>
+        <div class="col-md-9">
+          <mat-form-field appearance="outline" class="w-100">
+            <input matInput [(ngModel)]="form.name" name="horizontalName" />
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row align-items-center m-b-16">
+        <div class="col-md-3"><mat-label class="f-w-600">Email</mat-label></div>
+        <div class="col-md-9">
+          <mat-form-field appearance="outline" class="w-100">
+            <input matInput type="email" [(ngModel)]="form.email" name="horizontalEmail" />
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row align-items-center m-b-16">
+        <div class="col-md-3"><mat-label class="f-w-600">Role</mat-label></div>
+        <div class="col-md-9">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-select [(ngModel)]="form.role" name="horizontalRole">
+              <mat-option value="Viewer">Viewer</mat-option>
+              <mat-option value="Manager">Manager</mat-option>
+              <mat-option value="Admin">Admin</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row align-items-center">
+        <div class="col-md-3"></div>
+        <div class="col-md-9 d-flex justify-content-end gap-12">
+          <button mat-stroked-button type="button">Cancel</button>
+          <button mat-flat-button color="primary" type="button">Save Changes</button>
+        </div>
+      </div>
+    </form>
+  </app-example-panel>
+</div>

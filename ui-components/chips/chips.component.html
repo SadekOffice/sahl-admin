@@ -1,0 +1,126 @@
+<page-header
+  [title]="'Chips'"
+  [icon]="'label'"
+  [sticky]="true"
+  [breadcrumbs]="[
+    { label: 'Home', url: '/' },
+    { label: 'UI Components', url: '/ui-components/badge' },
+    { label: 'Chips', active: true }
+  ]"
+></page-header>
+
+<div class="pageWrapper ui-example-grid">
+  <app-example-panel
+    span="third"
+    title="Color Chips"
+    description="Small visual labels for state and categories."
+    [htmlCode]="colorChipsHtml"
+    [tsCode]="colorChipsTs"
+  >
+    <mat-chip-set>
+      @for (chip of availableColors; track chip.name) {
+        <mat-chip [color]="chip.color" highlighted>{{ chip.name }}</mat-chip>
+      }
+    </mat-chip-set>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Editable Chips"
+    description="Let users add, rename, and remove compact values."
+    [htmlCode]="editableChipsHtml"
+    [tsCode]="editableChipsTs"
+  >
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Skills</mat-label>
+      <mat-chip-grid #chipGrid aria-label="Skill selection">
+        @for (fruit of fruits; track fruit.name) {
+          <mat-chip-row (removed)="remove(fruit)" [editable]="true" (edited)="edit(fruit, $event)">
+            {{ fruit.name }}
+            <button matChipRemove [attr.aria-label]="'remove ' + fruit.name">
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip-row>
+        }
+        <input
+          placeholder="Add skill"
+          [matChipInputFor]="chipGrid"
+          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          [matChipInputAddOnBlur]="addOnBlur"
+          (matChipInputTokenEnd)="add($event)"
+        />
+      </mat-chip-grid>
+    </mat-form-field>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Reorder Chips"
+    description="Drag chips when users need to rank or reorder values."
+    [htmlCode]="dragChipsHtml"
+    [tsCode]="dragChipsTs"
+  >
+    <mat-chip-set cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="drop($event)">
+      @for (vegetable of vegetables(); track vegetable.name) {
+        <mat-chip cdkDrag>{{ vegetable.name }}</mat-chip>
+      }
+    </mat-chip-set>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Chip Selection"
+    description="Use chip options for compact single-choice selection."
+    [htmlCode]="optionChipsHtml"
+    [tsCode]="optionChipsTs"
+  >
+    <mat-chip-listbox [(ngModel)]="selectedPriority" aria-label="Priority selection">
+      <mat-chip-option color="primary" value="Low">Low</mat-chip-option>
+      <mat-chip-option color="primary" value="Medium">Medium</mat-chip-option>
+      <mat-chip-option color="primary" value="High">High</mat-chip-option>
+    </mat-chip-listbox>
+    <p class="f-w-600 p-16 bg-light-primary rounded m-t-16">Selected priority: {{ selectedPriority }}</p>
+  </app-example-panel>
+
+  <app-example-panel
+    span="third"
+    title="Disabled Chips"
+    description="Show unavailable states without removing context."
+    [htmlCode]="disabledChipsHtml"
+    [tsCode]="disabledChipsTs"
+  >
+    <mat-chip-set>
+      <mat-chip>Active</mat-chip>
+      <mat-chip disabled>Disabled</mat-chip>
+      <mat-chip>Available</mat-chip>
+    </mat-chip-set>
+  </app-example-panel>
+
+  <app-example-panel
+    span="half"
+    title="Reactive Keyword Chips"
+    description="A signal-backed chip list with accessible removal announcements."
+    [htmlCode]="keywordChipsHtml"
+    [tsCode]="keywordChipsTs"
+  >
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Keywords</mat-label>
+      <mat-chip-grid #keywordGrid aria-label="Keyword selection">
+        @for (keyword of keywords(); track keyword) {
+          <mat-chip-row (removed)="removeKeyword(keyword)">
+            {{ keyword }}
+            <button matChipRemove [attr.aria-label]="'remove ' + keyword">
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip-row>
+        }
+        <input
+          placeholder="Add keyword"
+          [matChipInputFor]="keywordGrid"
+          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          (matChipInputTokenEnd)="addForm($event)"
+        />
+      </mat-chip-grid>
+    </mat-form-field>
+  </app-example-panel>
+</div>

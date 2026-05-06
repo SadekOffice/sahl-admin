@@ -1,0 +1,32 @@
+<mat-card class="cardWithShadow theme-card">
+  <mat-card-header>
+    <div class="d-flex align-items-center justify-content-between w-100 gap-16">
+      <div>
+        <mat-card-title class="m-b-4">{{ title }}</mat-card-title>
+        @if (description) {
+          <mat-card-subtitle>{{ description }}</mat-card-subtitle>
+        }
+      </div>
+    </div>
+  </mat-card-header>
+
+  <mat-card-content class="b-t-1">
+    <mat-tab-group animationDuration="200ms">
+      <mat-tab label="Preview">
+        <div class="example-preview p-t-24">
+          <div class="preview-label m-b-16">
+            <mat-icon>visibility</mat-icon>
+            <span>Live preview</span>
+          </div>
+          <ng-content></ng-content>
+        </div>
+      </mat-tab>
+      <mat-tab label="HTML">
+        <pre class="code-block m-t-24"><code>{{ htmlCode }}</code></pre>
+      </mat-tab>
+      <mat-tab label="TypeScript">
+        <pre class="code-block m-t-24"><code>{{ tsCode }}</code></pre>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card-content>
+</mat-card>
